@@ -8,7 +8,8 @@ function App() {
   const inputRef = useRef(null);
 
   const enlacePDFPlantilla =
-    "https://sites.jne.gob.pe/logindnfpe/images/20260413_dni.pdf";
+    "https://sites.jne.gob.pe/logindnfpe/images/20260608_dni.pdf";
+  // "https://sites.jne.gob.pe/logindnfpe/images/20260413_dni.pdf";
 
   const validarDni = (valorDni) => /^\d{8}$/.test(valorDni);
 
