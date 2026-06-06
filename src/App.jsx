@@ -7,9 +7,9 @@ function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const inputRef = useRef(null);
 
-  const enlacePDFPlantilla =
-    "https://sites.jne.gob.pe/logindnfpe/images/20260608_dni[R].pdf";
-  // "https://sites.jne.gob.pe/logindnfpe/images/20260413_dni.pdf";
+  const construirEnlacePDF = (dniNumero) =>
+    `https://sites.jne.gob.pe/logindnfpe/images/20260608_${dniNumero}` +
+    "[R].pdf";
 
   const validarDni = (valorDni) => /^\d{8}$/.test(valorDni);
 
@@ -36,7 +36,7 @@ function App() {
   };
 
   const handleConfirmar = () => {
-    const enlacePDF = enlacePDFPlantilla.replace("dni", dni);
+    const enlacePDF = construirEnlacePDF(dni);
     window.location.href = enlacePDF;
   };
 
@@ -86,9 +86,12 @@ function App() {
             DNI ingresado: <strong id="dniConfirmado">{dni}</strong>
           </p>
           <div className="modal-botones">
-            <button id="btnSi" type="button" onClick={handleConfirmar}>
+            {/* <button id="btnSi" type="button" onClick={handleConfirmar}>
               Si
-            </button>
+            </button> */}
+            <a id="btnSi-enlace" href={construirEnlacePDF(dni)} target="_blank">
+              Sí
+            </a>
             <button id="btnNo" type="button" onClick={cerrarModal}>
               No
             </button>
