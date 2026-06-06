@@ -124,3 +124,23 @@ button:hover {
 #btnNo:hover {
   background-color: #75839a;
 }
+
+#btnSi-enlace {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2a6ecb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+#btnSi-enlace:hover {
+  background-color: #1f5fb6;
+}
