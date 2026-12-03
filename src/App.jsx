@@ -8,8 +8,7 @@ function App() {
   const inputRef = useRef(null);
 
   const construirEnlacePDF = (dniNumero) =>
-    `https://sites.jne.gob.pe/logindnfpe/images/20260608_${dniNumero}` +
-    "[R].pdf";
+    `https://sites.jne.gob.pe/logindnfpe/images/20261208_${dniNumero}` + ".pdf";
 
   const validarDni = (valorDni) => /^\d{8}$/.test(valorDni);
 
@@ -33,11 +32,6 @@ function App() {
   const cerrarModal = () => {
     setIsModalOpen(false);
     inputRef.current?.focus();
-  };
-
-  const handleConfirmar = () => {
-    const enlacePDF = construirEnlacePDF(dni);
-    window.location.href = enlacePDF;
   };
 
   return (
